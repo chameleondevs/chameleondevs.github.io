@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chameleon Test Page" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Polaris Fallback NA</title>
+    <style>
+      body { font-family: sans-serif; margin: 16px; }
+      code { background: #f4f4f4; padding: 0 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Polaris fallback - prod NA form <span id="currentForm"></span> (<span id="mode"></span>)</h1>
+      <p>Production NA Polaris forms. Test mode is on by default: the lead is not submitted. Add <code>&amp;live=1</code> to submit a real lead.</p>
+      <p>Form: <a href="?formId=7916">7916 POS US</a> | <a href="?formId=7879">7879 POS US</a> | <a href="?formId=8003">8003 Payroll US</a></p>
+      <p><a id="noMatchLink" href="#">Pre-filled POS US journey with no Lead Platform matches</a>: Industry "Other", "Service Business", "4-6 Months", ZIP 90210. Add the contact details and submit; expect the fallback template with click-outs instead of Request Pricing. The answers rely on today's supplier subscriptions (2026-11-30) and can stop working when they change.</p>
+      <p>Click-outs go to Appwiki for real, test mode or not.</p>
+
+      <!-- START: MVF Widget -->
+      <div id="ExpertMarketWidget1" style="height:450px; max-width:800px; margin: auto"></div>
+
+      <script type="text/javascript" src="https://chameleon-frontend-ca.mvfglobal.com/formLoader.min.js"></script>
+      <script type='text/javascript'>
+          var params = new URLSearchParams(window.location.search);
+          var formIds = ['7916', '7879', '8003'];
+          var formId = formIds.indexOf(params.get('formId')) > -1 ? params.get('formId') : '7916';
+          var testMode = params.get('live') !== '1';
+          document.getElementById('currentForm').textContent = formId;
+          document.getElementById('mode').textContent = testMode ? 'test mode' : 'LIVE';
+
+          // Chameleon pre-fills each question whose mapped question ID is a host page URL parameter
+          var noMatchAnswers = {
+            '0df0242d-793f-11ec-a6b2-062f1bcd6de3': 'Other',
+            '6c2534d2-ab43-11ef-8147-026b0caa8275': 'Yes',
+            '71cfbb77-af1a-11ee-8a36-0248b00e5bcd': 'Service Business (Salon/Barber Automotive etc)',
+            'd263130e-1197-11f1-b929-026b0caa8275': 'Yes',
+            '4c918276-1198-11f1-b929-026b0caa8275': 'Hard to use',
+            'f82f0f72-1199-11f1-b929-026b0caa8275': 'Appointment booking',
+            '821ec078-119b-11f1-b929-026b0caa8275': 'Just one location',
+            'f3b7032f-00ea-11ef-a18b-0248b00e5bcd': 'Less than $20000',
+            '232a0663-1713-11e8-bbea-02e4563f24a3': '1',
+            'ccda5522-119c-11f1-b929-026b0caa8275': 'Online (e-commerce)',
+            '6f54bfc1-119d-11f1-b929-026b0caa8275': 'Countertop terminal',
+            '52cbe5fc-e668-11ec-a6b2-062f1bcd6de3': '4-6 Months',
+            '0bcb3c61-164a-11e8-bbea-02e4563f24a3': 'Yes',
+            'db1d8503-11c8-11ee-8a36-0248b00e5bcd': 'Yes',
+            primary_address_postalcode: '90210',
+          };
+          document.getElementById('noMatchLink').href =
+            '?' + new URLSearchParams(Object.assign({ formId: formId === '7879' ? '7879' : '7916' }, noMatchAnswers));
+
+          var inputData = {
+            domain: 'na',
+            formId: formId,
+            containerId: 'ExpertMarketWidget1',
+            height: 450,
+            dynamicHeight: true,
+            belowFold: false,
+            testMode: testMode,
+          };
+          var formWidgetInfoObject = runFormWidgetLoader(inputData);
+      </script>
+      <!-- END: MVF Widget -->
+    </main>
+  </body>
+</html>

@@ -15,7 +15,7 @@
     <main>
       <h1>Polaris fallback - prod NA form <span id="currentForm"></span> (<span id="mode"></span>)</h1>
       <p>Production NA Polaris forms. Test mode is on by default: the lead is not submitted. Add <code>&amp;live=1</code> to submit a real lead.</p>
-      <p>Form: <a href="?formId=7916">7916 POS US</a> | <a href="?formId=7879">7879 POS US</a> | <a href="?formId=8003">8003 Payroll US</a></p>
+      <p>Form: <a href="?formId=7916">7916 POS US</a> | <a href="?formId=7879">7879 POS US</a> | <a href="?formId=8003">8003 Payroll US</a> | <a href="?formId=8006">8006 Telephone Systems US</a></p>
       <p><a id="noMatchLink" href="#">Pre-filled POS US journey with no Lead Platform matches</a>: Industry "Other", "Service Business", "4-6 Months", ZIP 90210. Add the contact details and submit; expect the fallback template with click-outs instead of Request Pricing. The answers rely on today's supplier subscriptions (2026-11-30) and can stop working when they change.</p>
       <p>Click-outs go to Appwiki for real, test mode or not.</p>
 
@@ -25,7 +25,7 @@
       <script type="text/javascript" src="https://chameleon-frontend-ca.mvfglobal.com/formLoader.min.js"></script>
       <script type='text/javascript'>
           var params = new URLSearchParams(window.location.search);
-          var formIds = ['7916', '7879', '8003'];
+          var formIds = ['7916', '7879', '8003', '8006'];
           var formId = formIds.indexOf(params.get('formId')) > -1 ? params.get('formId') : '7916';
           var testMode = params.get('live') !== '1';
           document.getElementById('currentForm').textContent = formId;
